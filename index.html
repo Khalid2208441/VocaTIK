@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocaTIK - IT Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <!-- Hamburger menu (garis tiga) -->
+        <button
+            id="menuBtn"
+            class="menu-btn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="menuPanel"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="menuPanel" class="menu-panel" hidden>
+            <button class="menu-item active" type="button" data-view="home">🏠 Home</button>
+            <button class="menu-item" type="button" data-view="vocabulary">📖 Vocabulary</button>
+            <button class="menu-item" type="button" data-view="quiz">📝 Quiz</button>
+        </nav>
+
+        <h1>💻 VocaTIK</h1>
+        <p>English for Information Technology</p>
+    </header>
+
+    <main>
+        <!-- ===== HOME PAGE ===== -->
+        <section id="homeView" class="view">
+            <div class="hero">
+                <h2>Welcome to VocaTIK!</h2>
+                <p>Learn Information Technology vocabulary easily, then test yourself with a quick quiz.</p>
+                <button id="startBtn" class="start-btn" type="button">Start Learning ▶</button>
+            </div>
+        </section>
+
+        <!-- ===== CHOOSE MODE PAGE (setelah klik Start) ===== -->
+        <section id="menuView" class="view" hidden>
+            <div class="hero">
+                <h2>What do you want to do?</h2>
+                <p>Choose one option to continue.</p>
+            </div>
+
+            <div class="menu-cards">
+                <button class="menu-card" type="button" data-view="vocabulary">
+                    <span class="menu-card-icon">📖</span>
+                    <span class="menu-card-title">Vocabulary</span>
+                    <span class="menu-card-text">Browse IT terms with Indonesian meanings, definitions, and examples.</span>
+                </button>
+
+                <button class="menu-card" type="button" data-view="quiz">
+                    <span class="menu-card-icon">📝</span>
+                    <span class="menu-card-title">Quiz</span>
+                    <span class="menu-card-text">Test your vocabulary with 10 random questions.</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== VOCABULARY PAGE ===== -->
+        <section id="vocabularyView" class="view" hidden>
+            <h2>Vocabulary</h2>
+            <p>Search or choose a category to learn IT terms.</p>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search IT vocabulary..."
+            >
+
+            <div id="categories">
+                <button class="category-btn active" data-category="All">All</button>
+                <button class="category-btn" data-category="Programming">Programming</button>
+                <button class="category-btn" data-category="Hardware">Hardware</button>
+                <button class="category-btn" data-category="Software">Software</button>
+                <button class="category-btn" data-category="Networking">Networking</button>
+                <button class="category-btn" data-category="Cybersecurity">Cybersecurity</button>
+            </div>
+
+            <div id="dictionary"></div>
+        </section>
+
+        <!-- ===== QUIZ PAGE ===== -->
+        <section id="quizView" class="view" hidden>
+            <h2>Quiz</h2>
+            <p>Choose the correct answer for each question.</p>
+
+            <div id="quiz"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>VocaTIK | Learn English, Understand Technology.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
